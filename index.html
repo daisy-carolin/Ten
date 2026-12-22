@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ten letters for Ian</title>
+<meta name="claude:search" content="An interactive end of year greeting made of ten sealed envelopes on an evening blue ground. Tap an envelope and its flap lifts to show a different love letter inside, then move between letters or seal them all again. Similar to an open-when letter set, digital greeting card or message cards.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Poppins:wght@400;500;600&family=Yeseva+One&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#2b5686;--deep:#1d3f67;--ink:#17304d;--paper:#fffaf0;--rose:#e2506a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:#fff;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:5px;border-radius:8px}
+#root{min-height:100%;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{text-align:center;padding:clamp(32px,6vw,60px) 20px 0}
+h1{font-size:clamp(34px,6vw,52px)}
+header p{margin:12px 0 0;font-size:17px}
+main{display:flex;flex-wrap:wrap;justify-content:center;gap:58px clamp(18px,3vw,36px);width:100%;max-width:1140px;margin:0 auto;padding:62px 22px 44px}
+.card{width:calc((100% - 4*36px)/5);padding:0;transform:rotate(var(--r));transition:transform .25s;animation:drop .6s backwards;animation-delay:var(--d)}
+.card:hover{transform:rotate(0) translateY(-6px)}
+.card svg{display:block;width:100%;overflow:visible}
+.card span{display:block;margin-top:12px;font-weight:600;line-height:1.25}
+@keyframes drop{from{transform:translateY(-40px) rotate(8deg)}}
+.up,.down,.sheet,.seal{transition:transform .45s ease}
+.up{transform-origin:100px 8px;transform:scaleY(0)}
+.down{transform-origin:100px 8px}
+.seal{transform-origin:100px 80px}
+.open .up{transform:scaleY(-.62)}
+.open .down{transform:scaleY(0)}
+.open .sheet{transform:translateY(-30px)}
+.open .seal{transform:translateY(14px) scale(.8)}
+@media(max-width:920px){.card{width:calc((100% - 3*3vw)/4 - 1px)}}
+@media(max-width:560px){.card{width:calc(50% - 10px)}main{padding-top:52px}}
+footer{margin-top:auto;text-align:center}
+footer div{min-height:76px;padding:0 20px}
+footer p{margin:0 0 4px;font-size:17px}
+footer button{min-height:44px;padding:0 14px;text-decoration:underline;text-underline-offset:4px}
+footer svg{display:block;width:100%;height:clamp(150px,22vw,240px)}
+dialog{border:0;padding:0;background:none;color:var(--ink);width:min(560px,calc(100vw - 28px));max-width:none;max-height:calc(100% - 20px);margin:auto;overflow:auto}
+dialog::backdrop{background:rgb(14 34 58/.82)}
+.letter{background:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(96,130,162,.10) 32px,transparent 33px);border-radius:6px;padding:clamp(22px,5vw,40px);animation:rise .45s ease-out;box-shadow:0 18px 50px rgb(14 34 58/.28)}
+@keyframes rise{from{transform:translateY(70px) rotate(-2deg)}}
+.top{display:flex;align-items:center;gap:14px}
+.top svg{width:48px;flex:none}
+.top h2{font-family:Poppins,sans-serif;font-weight:600;font-size:clamp(20px,4vw,27px);flex:1}
+.letter p{font-family:Poppins,sans-serif;font-weight:400;font-size:clamp(16px,3.4vw,19px);line-height:1.7;margin:22px 0 26px;letter-spacing:0;text-wrap:pretty}
+.letter .hi{font-weight:600;margin-bottom:-12px}
+.nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d8d0c0;padding-top:14px}
+.nav button,.x{min-width:44px;min-height:44px;border-radius:22px;padding:0 16px;font-weight:600}
+.nav button{background:var(--ink);color:#fff}
+.x{padding:0;font-size:28px;line-height:1}
+.x:hover{background:#efe6d6}
+dialog :focus-visible{outline-color:var(--rose);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="root"><header><h1>Ten letters for Ian</h1><p>Opening the post…</p></header></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<!-- htm gives JSX-style markup in the browser with no build step -->
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const { useState, useEffect, useRef } = React;
+const html = htm.bind(React.createElement);
+
+/* Edit the letters here: title on the envelope, message inside, icon on the seal. */
+const LETTERS = [
+  { title: "My favourite part", icon: "heart", text: "I hope you know how much I genuinely love having you in my life. You have become such a beautiful part of my everyday existence. From the random conversations to the little moments we share, I find so much happiness in simply doing life with you. You are one of my favourite parts of this year. 🫂" },
+  { title: "So proud of you", icon: "star", text: "If I haven’t told you enough, I am so proud of you. I love watching you grow, pursue your dreams and become the person you are working so hard to be. I see the effort you put into your life, and I hope you never doubt how much I admire you. I will always be one of your biggest cheerleaders. 🫂" },
+  { title: "Easy and safe", icon: "home", text: "Thank you for making love feel so easy and safe. Thank you for being someone I can laugh with, talk to about absolutely nothing, share my worries with and be completely myself around. I feel so lucky that out of all the people in this world, I get to experience this kind of closeness with you. 🫂" },
+  { title: "This year with you", icon: "sun", text: "One of my favourite things about this year is that I got to experience it with you. I got to make memories with you, tell you about my days, share my little wins and have someone to look forward to seeing. I hope we get many more years of doing life together. 🫂" },
+  { title: "All the versions of you", icon: "moon", text: "I hope you never feel like you have to pretend around me. You can tell me when you’re struggling, when you’re scared, when you don’t have the answers and when life feels overwhelming. I want to know all the versions of you, not just the ones that have everything together. 🫂" },
+  { title: "Through my eyes", icon: "eye", text: "I wish you could see yourself through my eyes sometimes. You would understand why I smile when I talk about you, why the little things you do stay with me and why I feel so lucky to call you mine. There is so much about you that I adore, including the things you probably don’t even notice about yourself. 🫂" },
+  { title: "All the little ways", icon: "chat", text: "Thank you for all the little ways you love me. The random calls, the thoughtful messages, the way you remember things I tell you, the affection and the moments you make me feel like I am the person you want to be around. I notice more than you know, and I appreciate all of it. 🫂" },
+  { title: "I want to see you win", icon: "cup", text: "I hope life becomes kinder to you. I hope the things you have been working towards finally happen, that your money is good, your mind is at peace and you get to enjoy the beautiful life you deserve. I want to see you win, and I want to be right there celebrating every bit of it with you. 🫂" },
+  { title: "Room to grow", icon: "leaf", text: "I hope you know that I am interested in your happiness outside of our relationship too. I want you to have your own beautiful experiences, achieve the things that matter to you, maintain the friendships you love and become everything you want to become. I want a love where we get to grow individually and still find our way back to each other. 🫂" },
+  { title: "Feeling wanted", icon: "hearts", text: "Thank you for making me feel wanted. There is something so lovely about knowing that somebody thinks about you, misses you, looks forward to seeing you and genuinely enjoys your company. I hope I make you feel that way too, because loving you has given me so many reasons to be affectionate. 🫂" }
+];
+
+/* 24 x 24 filled icons */
+const ICONS = {
+  heart: "M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13Z",
+  star: "M12 2l3 7 7 .6-5.400 4.700L18.300 22 12 18l-6.300 4 1.700-7.700L2 9.600 9 9Z",
+  home: "M12 2 1.500 11H5v10h5v-6h4v6h5V11h3.500Z",
+  sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM11 1h2v4h-2ZM11 19h2v4h-2ZM1 11h4v2H1ZM19 11h4v2h-4ZM4 5.400 5.400 4 8 6.600 6.600 8ZM16 17.400 17.400 16 20 18.600 18.600 20ZM4 18.600 6.600 16 8 17.400 5.400 20ZM16 6.600 18.600 4 20 5.400 17.400 8Z",
+  moon: "M15 2A10 10 0 1 0 22 16 9 9 0 0 1 15 2Z",
+  eye: "M12 5C6 5 2.500 9 1 12c1.500 3 5 7 11 7s9.500-4 11-7c-1.500-3-5-7-11-7Zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z",
+  chat: "M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 5v-5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z",
+  cup: "M6 2h12v2h4c0 5-2 7-5 8-1 2-2 3-4 3v4h4v3H7v-3h4v-4c-2 0-3-1-4-3-3-1-5-3-5-8h4Z",
+  leaf: "M11 22v-8C5 14 2 11 2 5c6 0 9 2 10 6 1-5 4-8 10-8 0 7-3 10-9 10v9Z",
+  hearts: "M8 16C3 12 1 9.500 1 6.500a3.600 3.600 0 0 1 7-1 3.600 3.600 0 0 1 7 1C15 9.500 13 12 8 16ZM17 22c-3-2.400-4.700-4-5.200-5.800C15 13.600 17 11 17 8.700a3 3 0 0 1 6 1.800C23 14 21 18.600 17 22Z"
+};
+
+/* envelope front, shaded flap, seal */
+const COLOURS = [
+  ["#f7c6cb", "#eba5ae", "#c93853"], ["#fbe3a4", "#f0cb74", "#2b5686"], ["#cfe3f3", "#a9cbe5", "#c93853"],
+  ["#f58b7c", "#e26d61", "#7d2440"], ["#fff3e0", "#ecd8ba", "#c93853"]
+];
+const colour = i => COLOURS[(i + (i > 4 ? 2 : 0)) % 5];
+
+function Seal({ icon, fill }) {
+  return html`<g>
+    <path d="M100 58c6-3 11 1 14 5s8 7 7 13 2 11-3 16-10 5-15 8-11-1-16-4-9-7-9-13 1-11 5-16 10-7 17-9Z" fill=${fill}/>
+    <path transform="translate(89 68) scale(.92)" d=${ICONS[icon]} fill="#fff" fillRule="evenodd"/>
+  </g>`;
+}
+
+function Envelope({ letter, i, open, onOpen }) {
+  const [front, flap, seal] = colour(i);
+  const style = { "--r": [-3, 2, -1, 3, -2][i % 5] + "deg", "--d": i * 60 + "ms" };
+  return html`<button className=${"card" + (open ? " open" : "")} style=${style} onClick=${onOpen}
+      aria-label=${letter.title + (open ? ", opened" : ", sealed")}>
+    <svg viewBox="0 0 200 140" aria-hidden="true">
+      <rect x="8" y="14" width="192" height="130" rx="6" fill="#1d3f67"/>
+      <rect x="4" y="8" width="192" height="126" rx="6" fill=${flap}/>
+      <path className="up" d="M4 8H196L106 84q-6 5-12 0Z" fill=${flap}/>
+      <g className="sheet"><rect x="16" y="14" width="168" height="104" rx="3" fill="#fffaf0"/>
+        <path d="M32 30h120M32 42h136" stroke="#b9c6d3" strokeWidth="3" strokeLinecap="round"/></g>
+      <path d="M4 14 94 80q6 4 12 0L196 14V128q0 6-6 6H10q-6 0-6-6Z" fill=${front}/>
+      <path d="M8 132 82 72M192 132 118 72" stroke=${flap} strokeWidth="2"/>
+      <path className="down" d="M4 8H196L106 84q-6 5-12 0Z" fill=${flap}/>
+      <g className="seal"><${Seal} icon=${letter.icon} fill=${seal}/></g>
+    </svg>
+    <span>${letter.title}</span>
+  </button>`;
+}
+
+function Letter({ i, go, close }) {
+  const ref = useRef(null);
+  const letter = LETTERS[i];
+  useEffect(() => { ref.current.showModal(); }, []);
+  const keys = e => {
+    if (e.key === "ArrowRight" && i < LETTERS.length - 1) go(i + 1);
+    if (e.key === "ArrowLeft" && i > 0) go(i - 1);
+  };
+  return html`<dialog ref=${ref} aria-labelledby="letter-title" onClose=${close} onKeyDown=${keys}
+      onClick=${e => e.target === ref.current && ref.current.close()}>
+    <article className="letter" key=${i}>
+      <div className="top">
+        <svg viewBox="74 54 52 50" aria-hidden="true"><${Seal} icon=${letter.icon} fill=${colour(i)[2]}/></svg>
+        <h2 id="letter-title">${letter.title}</h2>
+        <button className="x" aria-label="Close letter" onClick=${() => ref.current.close()}>×</button>
+      </div>
+      <p className="hi">Dear Ian,</p>
+      <p>${letter.text}</p>
+      <div className="nav">
+        <button style=${{ visibility: i ? "visible" : "hidden" }} onClick=${() => go(i - 1)}>Previous</button>
+        <span>${i + 1} of ${LETTERS.length}</span>
+        ${i < LETTERS.length - 1
+          ? html`<button onClick=${() => go(i + 1)}>Next</button>`
+          : html`<button onClick=${() => ref.current.close()}>Done</button>`}
+      </div>
+    </article>
+  </dialog>`;
+}
+
+const KEY = "ten-letters-opened";
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+
+function App() {
+  const [opened, setOpened] = useState(load);
+  const [current, setCurrent] = useState(null);
+  const timer = useRef(0);
+  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch {} }, [opened]);
+
+  const mark = i => setOpened(o => o.includes(i) ? o : [...o, i]);
+  const go = i => { mark(i); setCurrent(i); };
+  const open = i => {
+    const wait = opened.includes(i) || matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 550;
+    mark(i);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCurrent(i), wait);
+  };
+  const all = opened.length === LETTERS.length;
+
+  return html`<${React.Fragment}>
+    <header><h1>Ten letters for Ian</h1><p>To end the year. Tap an envelope to open it.</p></header>
+    <main>${LETTERS.map((l, i) => html`<${Envelope} key=${i} letter=${l} i=${i} open=${opened.includes(i)} onOpen=${() => open(i)}/>`)}</main>
+    <footer>
+      <div aria-live="polite">${opened.length > 0 && html`<p>${all ? "That’s all ten. Happy New Year, Ian." : opened.length + " of 10 opened"}</p>
+        <button onClick=${() => setOpened([])}>Seal them again</button>`}</div>
+      <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="770" cy="62" r="34" fill="#fbe3a4"/>
+        <path d="M0 150Q220 40 470 130T900 110T1200 90V240H0Z" fill="#416f9f"/>
+        <path d="M0 190Q300 100 620 170T1200 140V240H0Z" fill="#7ea6c9"/>
+        <g><path d="M548 128h84v62h-84Z" fill="#7d2440"/><path d="M604 128h28v62h-28Z" fill="#651a33"/>
+          <path d="M536 130 590 88 644 130Z" fill="#fffaf0"/><path d="M612 86h13v28l-13-10Z" fill="#651a33"/>
+          <path d="M560 142h18v18h-18ZM610 142h14v18h-14Z" fill="#fbe3a4"/><path d="M584 152h16v38h-16Z" fill="#f58b7c"/></g>
+        <g fill="#1d3f67"><path d="M480 192 502 112 524 192ZM446 200 463 140 480 200ZM668 188 688 122 708 188Z"/></g>
+        <path d="M0 220Q340 150 640 188T1200 190V240H0Z" fill="#fffaf0"/>
+      </svg>
+    </footer>
+    ${current !== null && html`<${Letter} i=${current} go=${go} close=${() => setCurrent(null)}/>`}
+  <//>`;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+}
+</script>
+</body>
+</html>
