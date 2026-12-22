@@ -3,29 +3,69 @@
 <head>
 <meta charset="utf-8">
 <title>Ten letters for Ian</title>
-<meta name="claude:search" content="An interactive end of year greeting made of ten sealed envelopes on an evening blue ground. Tap an envelope and its flap lifts to show a different love letter inside, then move between letters or seal them all again. Similar to an open-when letter set, digital greeting card or message cards.">
+<meta name="claude:search" content="An interactive end of year greeting: a starry intro page with soft music, then ten sealed envelopes on an evening sky. Tap an envelope and its flap lifts to show a different love letter inside. Similar to an open-when letter set, digital greeting card or message cards.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Poppins:wght@400;500;600&family=Yeseva+One&family=Figtree:wght@400;600&display=swap">
 <style>
-:root{color-scheme:dark;--sky:#2b5686;--deep:#1d3f67;--ink:#17304d;--paper:#fffaf0;--rose:#e2506a}
+:root{color-scheme:dark;--sky:#2b5686;--deep:#1d3f67;--night:#0f2340;--ink:#17304d;--paper:#fffaf0;--rose:#e2506a;--gold:#fbe3a4}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--sky);color:#fff;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(to bottom,var(--night) 0%,var(--deep) 45%,var(--sky) 100%) fixed;color:#fff;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #fff;outline-offset:5px;border-radius:8px}
-#root{min-height:100%;display:flex;flex-direction:column}
+#root{min-height:100%;display:flex;flex-direction:column;position:relative}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{text-align:center;padding:clamp(32px,6vw,60px) 20px 0}
-h1{font-size:clamp(34px,6vw,52px)}
-header p{margin:12px 0 0;font-size:17px}
+
+/* sky */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--t) ease-in-out infinite;animation-delay:var(--d)}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+.glow{position:absolute;left:50%;top:-30vh;width:120vw;height:70vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgb(251 227 164/.14),transparent)}
+.shoot{position:absolute;top:12%;left:-10%;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;transform:rotate(18deg);animation:shoot 9s linear infinite 3s}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(18deg)}2%{opacity:1}9%{opacity:0;transform:translate(70vw,23vw) rotate(18deg)}100%{opacity:0}}
+.fleck{position:absolute;top:-10px;color:var(--gold);font-size:var(--s);opacity:.7;animation:fall var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(360deg)}}
+.layer{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100vh}
+
+/* intro */
+.intro{min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px 22px;transition:opacity .8s ease,transform .8s ease}
+.intro.leaving{opacity:0;transform:scale(1.04)}
+.intro .inner{max-width:560px;display:flex;flex-direction:column;align-items:center}
+.eyebrow{font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:13px;color:var(--gold);opacity:0;animation:fadeup 1s ease forwards .3s}
+.intro h1{font-size:clamp(64px,15vw,128px);margin:14px 0 6px;text-shadow:0 0 40px rgb(251 227 164/.35);opacity:0;animation:fadeup 1.2s ease forwards .7s}
+.hand{font-family:Caveat,cursive;font-size:clamp(25px,5.4vw,34px);line-height:1.25;color:#f7e9d0;margin:0;opacity:0;animation:fadeup 1.2s ease forwards 1.3s}
+.bigenv{width:min(230px,60vw);margin:34px 0 30px;opacity:0;animation:fadeup 1.2s ease forwards 1.9s,bob 4s ease-in-out infinite 3.1s;filter:drop-shadow(0 18px 30px rgb(5 15 30/.5))}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 30px;border-radius:30px;background:var(--paper);color:var(--ink);font-family:Poppins,sans-serif;font-weight:600;font-size:17px;box-shadow:0 0 0 0 rgb(251 227 164/.6);opacity:0;animation:fadeup 1s ease forwards 2.4s,pulse 2.6s ease-out infinite 3.4s;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.hint{margin-top:16px;font-size:14px;opacity:0;animation:fadeup 1s ease forwards 2.8s;color:#cfe3f3}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(251 227 164/.55)}100%{box-shadow:0 0 0 22px rgb(251 227 164/0)}}
+
+/* music button */
+.music{position:fixed;top:14px;right:14px;z-index:5;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:24px;background:rgb(255 250 240/.12);backdrop-filter:blur(8px);border:1px solid rgb(255 250 240/.25);font-weight:600;font-size:14px}
+.music:hover{background:rgb(255 250 240/.2)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:14px}
+.bars i{width:3px;background:var(--gold);border-radius:2px;height:4px}
+.on .bars i{animation:eq .9s ease-in-out infinite}
+.on .bars i:nth-child(2){animation-delay:.2s}.on .bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:14px}}
+
+/* cards page */
+.cards{animation:fadein 1s ease}
+@keyframes fadein{from{opacity:0}}
+header{text-align:center;padding:clamp(48px,7vw,72px) 20px 0}
+header .eyebrow{animation-delay:0s}
+h1.title{font-size:clamp(36px,6.4vw,58px);margin-top:10px;text-shadow:0 0 30px rgb(251 227 164/.25)}
+header p.hand{opacity:1;animation:none;margin-top:10px}
 main{display:flex;flex-wrap:wrap;justify-content:center;gap:58px clamp(18px,3vw,36px);width:100%;max-width:1140px;margin:0 auto;padding:62px 22px 44px}
-.card{width:calc((100% - 4*36px)/5);padding:0;transform:rotate(var(--r));transition:transform .25s;animation:drop .6s backwards;animation-delay:var(--d)}
-.card:hover{transform:rotate(0) translateY(-6px)}
+.card{width:calc((100% - 4*36px)/5);padding:0;transform:rotate(var(--r));transition:transform .25s,filter .25s;animation:drop .7s backwards;animation-delay:var(--d);filter:drop-shadow(0 10px 14px rgb(5 15 30/.35))}
+.card:hover{transform:rotate(0) translateY(-8px);filter:drop-shadow(0 16px 22px rgb(5 15 30/.45)) drop-shadow(0 0 14px rgb(251 227 164/.25))}
 .card svg{display:block;width:100%;overflow:visible}
-.card span{display:block;margin-top:12px;font-weight:600;line-height:1.25}
-@keyframes drop{from{transform:translateY(-40px) rotate(8deg)}}
+.card span{display:block;margin-top:12px;font-family:Caveat,cursive;font-size:23px;font-weight:600;line-height:1.1}
+@keyframes drop{from{opacity:0;transform:translateY(-50px) rotate(8deg)}}
 .up,.down,.sheet,.seal{transition:transform .45s ease}
 .up{transform-origin:100px 8px;transform:scaleY(0)}
 .down{transform-origin:100px 8px}
@@ -39,17 +79,23 @@ main{display:flex;flex-wrap:wrap;justify-content:center;gap:58px clamp(18px,3vw,
 footer{margin-top:auto;text-align:center}
 footer div{min-height:76px;padding:0 20px}
 footer p{margin:0 0 4px;font-size:17px}
+footer p.done{font-family:Caveat,cursive;font-size:30px;color:var(--gold)}
 footer button{min-height:44px;padding:0 14px;text-decoration:underline;text-underline-offset:4px}
 footer svg{display:block;width:100%;height:clamp(150px,22vw,240px)}
+.win{animation:flicker 3s ease-in-out infinite}
+@keyframes flicker{50%{opacity:.75}}
+
+/* letter */
 dialog{border:0;padding:0;background:none;color:var(--ink);width:min(560px,calc(100vw - 28px));max-width:none;max-height:calc(100% - 20px);margin:auto;overflow:auto}
-dialog::backdrop{background:rgb(14 34 58/.82)}
-.letter{background:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(96,130,162,.10) 32px,transparent 33px);border-radius:6px;padding:clamp(22px,5vw,40px);animation:rise .45s ease-out;box-shadow:0 18px 50px rgb(14 34 58/.28)}
-@keyframes rise{from{transform:translateY(70px) rotate(-2deg)}}
+dialog::backdrop{background:rgb(10 24 44/.84);backdrop-filter:blur(3px)}
+.letter{position:relative;background:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(96,130,162,.10) 32px,transparent 33px);border-radius:6px;padding:clamp(22px,5vw,40px);animation:rise .5s ease-out;box-shadow:0 18px 60px rgb(5 15 30/.5)}
+@keyframes rise{from{opacity:0;transform:translateY(70px) rotate(-2deg)}}
 .top{display:flex;align-items:center;gap:14px}
 .top svg{width:48px;flex:none}
 .top h2{font-family:Poppins,sans-serif;font-weight:600;font-size:clamp(20px,4vw,27px);flex:1}
-.letter p{font-family:Poppins,sans-serif;font-weight:400;font-size:clamp(16px,3.4vw,19px);line-height:1.7;margin:22px 0 26px;letter-spacing:0;text-wrap:pretty}
-.letter .hi{font-weight:600;margin-bottom:-12px}
+.letter p{font-family:Poppins,sans-serif;font-weight:400;font-size:clamp(16px,3.4vw,19px);line-height:1.7;margin:22px 0 18px;letter-spacing:0;text-wrap:pretty}
+.letter .hi{font-family:Caveat,cursive;font-weight:600;font-size:30px;margin-bottom:-12px}
+.letter .sign{font-family:Caveat,cursive;font-size:28px;text-align:right;margin:0 0 22px;color:#7d2440}
 .nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d8d0c0;padding-top:14px}
 .nav button,.x{min-width:44px;min-height:44px;border-radius:22px;padding:0 16px;font-weight:600}
 .nav button{background:var(--ink);color:#fff}
@@ -59,7 +105,7 @@ dialog :focus-visible{outline-color:var(--rose);outline-offset:2px}
 </style>
 </head>
 <body>
-<div id="root"><header><h1>Ten letters for Ian</h1><p>Opening the post…</p></header></div>
+<div id="root"><div class="intro"><h1>For Ian</h1></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -67,7 +113,7 @@ dialog :focus-visible{outline-color:var(--rose);outline-offset:2px}
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
 <script>
 {
-const { useState, useEffect, useRef } = React;
+const { useState, useEffect, useRef, useMemo } = React;
 const html = htm.bind(React.createElement);
 
 /* Edit the letters here: title on the envelope, message inside, icon on the seal. */
@@ -105,6 +151,104 @@ const COLOURS = [
 ];
 const colour = i => COLOURS[(i + (i > 4 ? 2 : 0)) % 5];
 
+/* ---------- Music ----------
+   Put a song in this folder named music.mp3 and it plays instead.
+   Without one, a soft music-box lullaby is played by the browser itself. */
+const SONG = "music.mp3";
+const Music = (() => {
+  let ctx, out, timer, step = 0, next = 0, file = null, usingFile = false;
+  const hz = m => 440 * 2 ** ((m - 69) / 12);
+  // C  Am  F  G  (gentle lullaby loop)
+  const CHORDS = [[60, 64, 67, 72], [57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67]];
+  const MELODY = [76, 0, 74, 72, 0, 0, 72, 0,  72, 0, 71, 69, 0, 0, 0, 0,  69, 0, 72, 77, 0, 76, 74, 0,  74, 0, 0, 72, 71, 0, 0, 0];
+  const ARP = [0, 1, 2, 3, 2, 1, 2, 1];
+  const BEAT = 0.36;
+
+  function bell(t, f, v, len = 2.4) {
+    const g = ctx.createGain(), a = ctx.createOscillator(), b = ctx.createOscillator(), bg = ctx.createGain();
+    a.type = "sine"; a.frequency.value = f;
+    b.type = "sine"; b.frequency.value = f * 3.01; bg.gain.value = 0.12;
+    a.connect(g); b.connect(bg).connect(g); g.connect(out);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(v, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    a.start(t); b.start(t); a.stop(t + len + 0.1); b.stop(t + len + 0.1);
+  }
+  function schedule() {
+    while (next < ctx.currentTime + 0.4) {
+      const n = step % 32, bar = Math.floor(n / 8), chord = CHORDS[bar];
+      bell(next, hz(chord[ARP[n % 8]]), 0.05, 1.6);
+      if (n % 8 === 0) bell(next, hz(chord[0] - 12), 0.07, 3);
+      if (MELODY[n]) bell(next, hz(MELODY[n] + 12), 0.075, 2.6);
+      step++; next += BEAT;
+    }
+  }
+  function setup() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    out = ctx.createGain(); out.gain.value = 0;
+    // soft echo for a dreamy feel
+    const delay = ctx.createDelay(), fb = ctx.createGain(), wet = ctx.createGain(), lp = ctx.createBiquadFilter();
+    delay.delayTime.value = BEAT * 1.5; fb.gain.value = 0.35; wet.gain.value = 0.35; lp.type = "lowpass"; lp.frequency.value = 2600;
+    out.connect(ctx.destination);
+    out.connect(delay); delay.connect(lp).connect(fb).connect(delay); lp.connect(wet).connect(ctx.destination);
+  }
+  return {
+    async start() {
+      // try the song file first
+      try {
+        file = file || new Audio(SONG);
+        file.loop = true; file.volume = 0.6;
+        await file.play();
+        usingFile = true; return;
+      } catch { usingFile = false; }
+      setup();
+      await ctx.resume();
+      out.gain.cancelScheduledValues(ctx.currentTime);
+      out.gain.setTargetAtTime(0.9, ctx.currentTime, 0.6);
+      next = ctx.currentTime + 0.1;
+      clearInterval(timer); timer = setInterval(schedule, 100); schedule();
+    },
+    stop() {
+      if (usingFile && file) { file.pause(); return; }
+      if (!ctx) return;
+      out.gain.setTargetAtTime(0, ctx.currentTime, 0.3);
+      setTimeout(() => clearInterval(timer), 1200);
+    },
+    chime() { // little sparkle when a letter opens
+      if (usingFile || !ctx || ctx.state !== "running") return;
+      const t = ctx.currentTime;
+      [84, 88, 91, 96].forEach((m, k) => bell(t + k * 0.07, hz(m), 0.05, 1.4));
+    }
+  };
+})();
+
+/* ---------- Sky ---------- */
+const rand = (a, b) => a + Math.random() * (b - a);
+function Sky() {
+  const stars = useMemo(() => Array.from({ length: 110 }, () => ({
+    left: rand(0, 100) + "%", top: rand(0, 75) + "%", size: rand(1, 2.6),
+    t: rand(2.5, 6).toFixed(1) + "s", d: rand(0, 6).toFixed(1) + "s"
+  })), []);
+  const flecks = useMemo(() => Array.from({ length: 16 }, (_, k) => ({
+    left: rand(0, 100) + "%", s: rand(8, 15) + "px", t: rand(14, 26) + "s", d: -rand(0, 26) + "s",
+    x: rand(-60, 60) + "px", c: k % 3 ? "✦" : "♥"
+  })), []);
+  return html`<div className="sky" aria-hidden="true">
+    <div className="glow"/>
+    ${stars.map((s, k) => html`<i key=${k} className="star" style=${{ left: s.left, top: s.top, width: s.size, height: s.size, "--t": s.t, "--d": s.d }}/>`)}
+    <div className="shoot"/>
+    ${flecks.map((f, k) => html`<span key=${"f" + k} className="fleck" style=${{ left: f.left, "--s": f.s, "--t": f.t, "--d": f.d, "--x": f.x }}>${f.c}</span>`)}
+  </div>`;
+}
+
+function MusicButton({ on, toggle }) {
+  return html`<button className=${"music" + (on ? " on" : "")} onClick=${toggle} aria-pressed=${on}
+      aria-label=${on ? "Pause music" : "Play music"}>
+    <span className="bars" aria-hidden="true"><i/><i/><i/></span>${on ? "Music on" : "Music off"}
+  </button>`;
+}
+
 function Seal({ icon, fill }) {
   return html`<g>
     <path d="M100 58c6-3 11 1 14 5s8 7 7 13 2 11-3 16-10 5-15 8-11-1-16-4-9-7-9-13 1-11 5-16 10-7 17-9Z" fill=${fill}/>
@@ -112,13 +256,38 @@ function Seal({ icon, fill }) {
   </g>`;
 }
 
+function Intro({ onBegin }) {
+  const [leaving, setLeaving] = useState(false);
+  const begin = () => {
+    if (leaving) return;
+    setLeaving(true);
+    onBegin(true);
+  };
+  return html`<section className=${"intro" + (leaving ? " leaving" : "")}>
+    <div className="inner">
+      <div className="eyebrow">As this year closes</div>
+      <h1>For Ian</h1>
+      <p className="hand">I wrote you ten little letters,<br/>one for every reason this year was lovely.</p>
+      <svg className="bigenv" viewBox="0 0 200 140" aria-hidden="true">
+        <rect x="4" y="8" width="192" height="126" rx="8" fill="#eba5ae"/>
+        <path d="M4 14 94 80q6 4 12 0L196 14V128q0 6-6 6H10q-6 0-6-6Z" fill="#f7c6cb"/>
+        <path d="M8 132 82 72M192 132 118 72" stroke="#eba5ae" strokeWidth="2"/>
+        <path d="M4 8H196L106 84q-6 5-12 0Z" fill="#eba5ae"/>
+        <${Seal} icon="heart" fill="#c93853"/>
+      </svg>
+      <button className="cta" onClick=${begin}>Open your letters <span aria-hidden="true">♪</span></button>
+      <div className="hint">Best with your sound on</div>
+    </div>
+  </section>`;
+}
+
 function Envelope({ letter, i, open, onOpen }) {
   const [front, flap, seal] = colour(i);
-  const style = { "--r": [-3, 2, -1, 3, -2][i % 5] + "deg", "--d": i * 60 + "ms" };
+  const style = { "--r": [-3, 2, -1, 3, -2][i % 5] + "deg", "--d": 200 + i * 90 + "ms" };
   return html`<button className=${"card" + (open ? " open" : "")} style=${style} onClick=${onOpen}
       aria-label=${letter.title + (open ? ", opened" : ", sealed")}>
     <svg viewBox="0 0 200 140" aria-hidden="true">
-      <rect x="8" y="14" width="192" height="130" rx="6" fill="#1d3f67"/>
+      <rect x="8" y="14" width="192" height="130" rx="6" fill="#0f2340" opacity=".6"/>
       <rect x="4" y="8" width="192" height="126" rx="6" fill=${flap}/>
       <path className="up" d="M4 8H196L106 84q-6 5-12 0Z" fill=${flap}/>
       <g className="sheet"><rect x="16" y="14" width="168" height="104" rx="3" fill="#fffaf0"/>
@@ -150,6 +319,7 @@ function Letter({ i, go, close }) {
       </div>
       <p className="hi">Dear Ian,</p>
       <p>${letter.text}</p>
+      <p className="sign">With all my love</p>
       <div className="nav">
         <button style=${{ visibility: i ? "visible" : "hidden" }} onClick=${() => go(i - 1)}>Previous</button>
         <span>${i + 1} of ${LETTERS.length}</span>
@@ -164,7 +334,7 @@ function Letter({ i, go, close }) {
 const KEY = "ten-letters-opened";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
 
-function App() {
+function Cards({ chime }) {
   const [opened, setOpened] = useState(load);
   const [current, setCurrent] = useState(null);
   const timer = useRef(0);
@@ -174,30 +344,60 @@ function App() {
   const go = i => { mark(i); setCurrent(i); };
   const open = i => {
     const wait = opened.includes(i) || matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 550;
+    if (!opened.includes(i)) chime();
     mark(i);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCurrent(i), wait);
   };
   const all = opened.length === LETTERS.length;
 
-  return html`<${React.Fragment}>
-    <header><h1>Ten letters for Ian</h1><p>To end the year. Tap an envelope to open it.</p></header>
+  return html`<div className="layer cards">
+    <header>
+      <div className="eyebrow" style=${{ opacity: 1 }}>To end the year</div>
+      <h1 className="title">Ten letters for Ian</h1>
+      <p className="hand">Tap an envelope to open it.</p>
+    </header>
     <main>${LETTERS.map((l, i) => html`<${Envelope} key=${i} letter=${l} i=${i} open=${opened.includes(i)} onOpen=${() => open(i)}/>`)}</main>
     <footer>
-      <div aria-live="polite">${opened.length > 0 && html`<p>${all ? "That’s all ten. Happy New Year, Ian." : opened.length + " of 10 opened"}</p>
-        <button onClick=${() => setOpened([])}>Seal them again</button>`}</div>
+      <div aria-live="polite">${opened.length > 0 && html`<${React.Fragment}>
+        <p className=${all ? "done" : ""}>${all ? "That’s all ten. Happy New Year, Ian. ♥" : opened.length + " of 10 opened"}</p>
+        <button onClick=${() => setOpened([])}>Seal them again</button><//>`}</div>
       <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="770" cy="62" r="46" fill="#fbe3a4" opacity=".18"/>
         <circle cx="770" cy="62" r="34" fill="#fbe3a4"/>
         <path d="M0 150Q220 40 470 130T900 110T1200 90V240H0Z" fill="#416f9f"/>
         <path d="M0 190Q300 100 620 170T1200 140V240H0Z" fill="#7ea6c9"/>
         <g><path d="M548 128h84v62h-84Z" fill="#7d2440"/><path d="M604 128h28v62h-28Z" fill="#651a33"/>
           <path d="M536 130 590 88 644 130Z" fill="#fffaf0"/><path d="M612 86h13v28l-13-10Z" fill="#651a33"/>
-          <path d="M560 142h18v18h-18ZM610 142h14v18h-14Z" fill="#fbe3a4"/><path d="M584 152h16v38h-16Z" fill="#f58b7c"/></g>
+          <path className="win" d="M560 142h18v18h-18ZM610 142h14v18h-14Z" fill="#fbe3a4"/><path d="M584 152h16v38h-16Z" fill="#f58b7c"/></g>
         <g fill="#1d3f67"><path d="M480 192 502 112 524 192ZM446 200 463 140 480 200ZM668 188 688 122 708 188Z"/></g>
         <path d="M0 220Q340 150 640 188T1200 190V240H0Z" fill="#fffaf0"/>
       </svg>
     </footer>
     ${current !== null && html`<${Letter} i=${current} go=${go} close=${() => setCurrent(null)}/>`}
+  </div>`;
+}
+
+function App() {
+  const [stage, setStage] = useState("intro");
+  const [playing, setPlaying] = useState(false);
+
+  const play = async want => {
+    if (want) { try { await Music.start(); setPlaying(true); } catch { setPlaying(false); } }
+    else { Music.stop(); setPlaying(false); }
+  };
+  const begin = () => {
+    play(true);
+    const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    setTimeout(() => { setStage("cards"); window.scrollTo(0, 0); }, reduce ? 0 : 800);
+  };
+
+  return html`<${React.Fragment}>
+    <${Sky}/>
+    ${stage === "cards" && html`<${MusicButton} on=${playing} toggle=${() => play(!playing)}/>`}
+    ${stage === "intro"
+      ? html`<div className="layer"><${Intro} onBegin=${begin}/></div>`
+      : html`<${Cards} chime=${() => Music.chime()}/>`}
   <//>`;
 }
 
