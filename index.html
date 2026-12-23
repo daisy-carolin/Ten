@@ -105,7 +105,7 @@ dialog :focus-visible{outline-color:var(--rose);outline-offset:2px}
 </style>
 </head>
 <body>
-<div id="root"><div class="intro"><h1>For Ian</h1></div></div>
+<div id="root"><div class="intro"><h1>Ian</h1></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -118,16 +118,16 @@ const html = htm.bind(React.createElement);
 
 /* Edit the letters here: title on the envelope, message inside, icon on the seal. */
 const LETTERS = [
-  { title: "My favourite part", icon: "heart", text: "I hope you know how much I genuinely love having you in my life. You have become such a beautiful part of my everyday existence. From the random conversations to the little moments we share, I find so much happiness in simply doing life with you. You are one of my favourite parts of this year. 🫂" },
-  { title: "So proud of you", icon: "star", text: "If I haven’t told you enough, I am so proud of you. I love watching you grow, pursue your dreams and become the person you are working so hard to be. I see the effort you put into your life, and I hope you never doubt how much I admire you. I will always be one of your biggest cheerleaders. 🫂" },
-  { title: "Easy and safe", icon: "home", text: "Thank you for making love feel so easy and safe. Thank you for being someone I can laugh with, talk to about absolutely nothing, share my worries with and be completely myself around. I feel so lucky that out of all the people in this world, I get to experience this kind of closeness with you. 🫂" },
-  { title: "This year with you", icon: "sun", text: "One of my favourite things about this year is that I got to experience it with you. I got to make memories with you, tell you about my days, share my little wins and have someone to look forward to seeing. I hope we get many more years of doing life together. 🫂" },
-  { title: "All the versions of you", icon: "moon", text: "I hope you never feel like you have to pretend around me. You can tell me when you’re struggling, when you’re scared, when you don’t have the answers and when life feels overwhelming. I want to know all the versions of you, not just the ones that have everything together. 🫂" },
-  { title: "Through my eyes", icon: "eye", text: "I wish you could see yourself through my eyes sometimes. You would understand why I smile when I talk about you, why the little things you do stay with me and why I feel so lucky to call you mine. There is so much about you that I adore, including the things you probably don’t even notice about yourself. 🫂" },
-  { title: "All the little ways", icon: "chat", text: "Thank you for all the little ways you love me. The random calls, the thoughtful messages, the way you remember things I tell you, the affection and the moments you make me feel like I am the person you want to be around. I notice more than you know, and I appreciate all of it. 🫂" },
-  { title: "I want to see you win", icon: "cup", text: "I hope life becomes kinder to you. I hope the things you have been working towards finally happen, that your money is good, your mind is at peace and you get to enjoy the beautiful life you deserve. I want to see you win, and I want to be right there celebrating every bit of it with you. 🫂" },
-  { title: "Room to grow", icon: "leaf", text: "I hope you know that I am interested in your happiness outside of our relationship too. I want you to have your own beautiful experiences, achieve the things that matter to you, maintain the friendships you love and become everything you want to become. I want a love where we get to grow individually and still find our way back to each other. 🫂" },
-  { title: "Feeling wanted", icon: "hearts", text: "Thank you for making me feel wanted. There is something so lovely about knowing that somebody thinks about you, misses you, looks forward to seeing you and genuinely enjoys your company. I hope I make you feel that way too, because loving you has given me so many reasons to be affectionate. 🫂" }
+  { title: "My favourite part", icon: "heart", text: "I hope you know how much I genuinely love having you in my life. You have become such a beautiful part of my everyday existence. From the random conversations to the little moments we share, I find so much happiness in simply doing life with you. You are one of my favourite parts of this year. 🫂❤️" },
+  { title: "So proud of you", icon: "star", text: "If I haven’t told you enough, I am so proud of you. I love watching you grow, pursue your dreams and become the person you are working so hard to be. I see the effort you put into your life, and I hope you never doubt how much I admire you. I will always be one of your biggest cheerleaders. 🫂❤️" },
+  { title: "Easy and safe", icon: "home", text: "Thank you for making love feel so easy and safe. Thank you for being someone I can laugh with, talk to about absolutely nothing, share my worries with and be completely myself around. I feel so lucky that out of all the people in this world, I get to experience this kind of closeness with you. 🫂❤️" },
+  { title: "This year with you", icon: "sun", text: "One of my favourite things about this year is that I got to experience it with you. I got to make memories with you, tell you about my days, share my little wins and have someone to look forward to seeing. I hope we get many more years of doing life together. 🫂❤️" },
+  { title: "All the versions of you", icon: "moon", text: "I hope you never feel like you have to pretend around me. You can tell me when you’re struggling, when you’re scared, when you don’t have the answers and when life feels overwhelming. I want to know all the versions of you, not just the ones that have everything together. 🫂❤️" },
+  { title: "Through my eyes", icon: "eye", text: "I wish you could see yourself through my eyes sometimes. You would understand why I smile when I talk about you, why the little things you do stay with me and why I feel so lucky to call you mine. There is so much about you that I adore, including the things you probably don’t even notice about yourself. 🫂❤️" },
+  { title: "All the little ways", icon: "chat", text: "Thank you for all the little ways you love me. The random calls, the thoughtful messages, the way you remember things I tell you, the affection and the moments you make me feel like I am the person you want to be around. I notice more than you know, and I appreciate all of it. 🫂❤️" },
+  { title: "I want to see you win", icon: "cup", text: "I hope life becomes kinder to you. I hope the things you have been working towards finally happen, that your money is good, your mind is at peace and you get to enjoy the beautiful life you deserve. I want to see you win, and I want to be right there celebrating every bit of it with you. 🫂❤️" },
+  { title: "Room to grow", icon: "leaf", text: "I hope you know that I am interested in your happiness outside of our relationship too. I want you to have your own beautiful experiences, achieve the things that matter to you, maintain the friendships you love and become everything you want to become. I want a love where we get to grow individually and still find our way back to each other. 🫂❤️" },
+  { title: "Feeling wanted", icon: "hearts", text: "Thank you for making me feel wanted. There is something so lovely about knowing that somebody thinks about you, misses you, looks forward to seeing you and genuinely enjoys your company. I hope I make you feel that way too, because loving you has given me so many reasons to be affectionate. 🫂❤️" }
 ];
 
 /* 24 x 24 filled icons */
@@ -266,7 +266,7 @@ function Intro({ onBegin }) {
   return html`<section className=${"intro" + (leaving ? " leaving" : "")}>
     <div className="inner">
       <div className="eyebrow">As this year closes</div>
-      <h1>For Ian</h1>
+      <h1>Ian</h1>
       <p className="hand">I wrote you ten little letters,<br/>one for every reason this year was lovely.</p>
       <svg className="bigenv" viewBox="0 0 200 140" aria-hidden="true">
         <rect x="4" y="8" width="192" height="126" rx="8" fill="#eba5ae"/>
@@ -360,7 +360,7 @@ function Cards({ chime }) {
     <main>${LETTERS.map((l, i) => html`<${Envelope} key=${i} letter=${l} i=${i} open=${opened.includes(i)} onOpen=${() => open(i)}/>`)}</main>
     <footer>
       <div aria-live="polite">${opened.length > 0 && html`<${React.Fragment}>
-        <p className=${all ? "done" : ""}>${all ? "That’s all ten. Happy New Year, Ian. ♥" : opened.length + " of 10 opened"}</p>
+        <p className=${all ? "done" : ""}>${all ? "That’s all ten. Merry Christmas and a happy New Year, Ian. I look forward to everything our future holds. ❤️" : opened.length + " of 10 opened"}</p>
         <button onClick=${() => setOpened([])}>Seal them again</button><//>`}</div>
       <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <circle cx="770" cy="62" r="46" fill="#fbe3a4" opacity=".18"/>
