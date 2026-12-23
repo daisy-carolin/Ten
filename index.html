@@ -2,19 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Little letters</title>
-<meta name="claude:search" content="An interactive festive greeting maker: write a set of little letters of love or thanks for someone, choose an icon for each, then share a link. The person opens a starry intro page with soft music and taps sealed envelopes on an evening sky to read each letter. Similar to an open-when letter set, digital greeting card or message cards.">
+<title>Ten letters for Ian</title>
+<meta name="claude:search" content="An interactive end of year greeting: a starry intro page with soft music, then ten sealed envelopes on an evening sky. Tap an envelope and its flap lifts to show a different love letter inside. Similar to an open-when letter set, digital greeting card or message cards.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Poppins:wght@400;500;600&family=Yeseva+One&family=Figtree:wght@400;600&display=swap">
 <style>
-:root{color-scheme:dark;--sky:#2b5686;--deep:#1d3f67;--night:#0f2340;--ink:#17304d;--paper:#fffaf0;--rose:#e2506a;--gold:#fbe3a4;--line:#ddd3c2}
+:root{color-scheme:dark;--sky:#2b5686;--deep:#1d3f67;--night:#0f2340;--ink:#17304d;--paper:#fffaf0;--rose:#e2506a;--gold:#fbe3a4}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:linear-gradient(to bottom,var(--night) 0%,var(--deep) 45%,var(--sky) 100%) fixed;color:#fff;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid #fff;outline-offset:5px;border-radius:8px}
 #root{min-height:100%;display:flex;flex-direction:column;position:relative}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -35,8 +34,8 @@ button:disabled{opacity:.55;cursor:default}
 .intro.leaving{opacity:0;transform:scale(1.04)}
 .intro .inner{max-width:560px;display:flex;flex-direction:column;align-items:center}
 .eyebrow{font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:13px;color:var(--gold);opacity:0;animation:fadeup 1s ease forwards .3s}
-.intro h1{font-size:clamp(56px,14vw,128px);margin:14px 0 6px;text-shadow:0 0 40px rgb(251 227 164/.35);opacity:0;animation:fadeup 1.2s ease forwards .7s;overflow-wrap:anywhere}
-.hand{font-family:Caveat,cursive;font-size:clamp(25px,5.4vw,34px);line-height:1.25;color:#f7e9d0;margin:0;opacity:0;animation:fadeup 1.2s ease forwards 1.3s;white-space:pre-line}
+.intro h1{font-size:clamp(64px,15vw,128px);margin:14px 0 6px;text-shadow:0 0 40px rgb(251 227 164/.35);opacity:0;animation:fadeup 1.2s ease forwards .7s}
+.hand{font-family:Caveat,cursive;font-size:clamp(25px,5.4vw,34px);line-height:1.25;color:#f7e9d0;margin:0;opacity:0;animation:fadeup 1.2s ease forwards 1.3s}
 .bigenv{width:min(230px,60vw);margin:34px 0 30px;opacity:0;animation:fadeup 1.2s ease forwards 1.9s,bob 4s ease-in-out infinite 3.1s;filter:drop-shadow(0 18px 30px rgb(5 15 30/.5))}
 .cta{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 30px;border-radius:30px;background:var(--paper);color:var(--ink);font-family:Poppins,sans-serif;font-weight:600;font-size:17px;box-shadow:0 0 0 0 rgb(251 227 164/.6);opacity:0;animation:fadeup 1s ease forwards 2.4s,pulse 2.6s ease-out infinite 3.4s;transition:transform .2s}
 .cta:hover{transform:translateY(-2px)}
@@ -45,11 +44,9 @@ button:disabled{opacity:.55;cursor:default}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgb(251 227 164/.55)}100%{box-shadow:0 0 0 22px rgb(251 227 164/0)}}
 
-/* floating buttons */
-.music,.back{position:fixed;top:14px;z-index:6;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:24px;background:rgb(15 35 64/.55);backdrop-filter:blur(8px);border:1px solid rgb(255 250 240/.25);font-weight:600;font-size:14px}
-.music{right:14px}
-.back{left:14px;padding:0 16px}
-.music:hover,.back:hover{background:rgb(255 250 240/.2)}
+/* music button */
+.music{position:fixed;top:14px;right:14px;z-index:5;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:24px;background:rgb(255 250 240/.12);backdrop-filter:blur(8px);border:1px solid rgb(255 250 240/.25);font-weight:600;font-size:14px}
+.music:hover{background:rgb(255 250 240/.2)}
 .bars{display:flex;align-items:flex-end;gap:2px;height:14px}
 .bars i{width:3px;background:var(--gold);border-radius:2px;height:4px}
 .on .bars i{animation:eq .9s ease-in-out infinite}
@@ -59,11 +56,11 @@ button:disabled{opacity:.55;cursor:default}
 /* cards page */
 .cards{animation:fadein 1s ease}
 @keyframes fadein{from{opacity:0}}
-.cards header{text-align:center;padding:clamp(64px,7vw,72px) 20px 0}
-.cards header .eyebrow{animation-delay:0s;opacity:1;animation:none}
-h1.title{font-size:clamp(36px,6.4vw,58px);margin-top:10px;text-shadow:0 0 30px rgb(251 227 164/.25);overflow-wrap:anywhere}
-.cards header p.hand{opacity:1;animation:none;margin-top:10px}
-.cards main{display:flex;flex-wrap:wrap;justify-content:center;gap:58px clamp(18px,3vw,36px);width:100%;max-width:1140px;margin:0 auto;padding:62px 22px 44px}
+header{text-align:center;padding:clamp(48px,7vw,72px) 20px 0}
+header .eyebrow{animation-delay:0s}
+h1.title{font-size:clamp(36px,6.4vw,58px);margin-top:10px;text-shadow:0 0 30px rgb(251 227 164/.25)}
+header p.hand{opacity:1;animation:none;margin-top:10px}
+main{display:flex;flex-wrap:wrap;justify-content:center;gap:58px clamp(18px,3vw,36px);width:100%;max-width:1140px;margin:0 auto;padding:62px 22px 44px}
 .card{width:calc((100% - 4*36px)/5);padding:0;transform:rotate(var(--r));transition:transform .25s,filter .25s;animation:drop .7s backwards;animation-delay:var(--d);filter:drop-shadow(0 10px 14px rgb(5 15 30/.35))}
 .card:hover{transform:rotate(0) translateY(-8px);filter:drop-shadow(0 16px 22px rgb(5 15 30/.45)) drop-shadow(0 0 14px rgb(251 227 164/.25))}
 .card svg{display:block;width:100%;overflow:visible}
@@ -78,15 +75,13 @@ h1.title{font-size:clamp(36px,6.4vw,58px);margin-top:10px;text-shadow:0 0 30px r
 .open .sheet{transform:translateY(-30px)}
 .open .seal{transform:translateY(14px) scale(.8)}
 @media(max-width:920px){.card{width:calc((100% - 3*3vw)/4 - 1px)}}
-@media(max-width:560px){.card{width:calc(50% - 10px)}.cards main{padding-top:52px}}
+@media(max-width:560px){.card{width:calc(50% - 10px)}main{padding-top:52px}}
 footer{margin-top:auto;text-align:center}
-footer div.status{min-height:76px;padding:0 20px}
+footer div{min-height:76px;padding:0 20px}
 footer p{margin:0 0 4px;font-size:17px}
 footer p.done{font-family:Caveat,cursive;font-size:30px;color:var(--gold)}
 footer button{min-height:44px;padding:0 14px;text-decoration:underline;text-underline-offset:4px}
 footer svg{display:block;width:100%;height:clamp(150px,22vw,240px)}
-.makeown{background:var(--paper);color:var(--ink);padding:14px 16px 18px;margin-top:-2px}
-.makeown button{font-weight:600}
 .win{animation:flicker 3s ease-in-out infinite}
 @keyframes flicker{50%{opacity:.75}}
 
@@ -98,7 +93,7 @@ dialog::backdrop{background:rgb(10 24 44/.84);backdrop-filter:blur(3px)}
 .top{display:flex;align-items:center;gap:14px}
 .top svg{width:48px;flex:none}
 .top h2{font-family:Poppins,sans-serif;font-weight:600;font-size:clamp(20px,4vw,27px);flex:1}
-.letter p{font-family:Poppins,sans-serif;font-weight:400;font-size:clamp(16px,3.4vw,19px);line-height:1.7;margin:22px 0 18px;letter-spacing:0;text-wrap:pretty;white-space:pre-line}
+.letter p{font-family:Poppins,sans-serif;font-weight:400;font-size:clamp(16px,3.4vw,19px);line-height:1.7;margin:22px 0 18px;letter-spacing:0;text-wrap:pretty}
 .letter .hi{font-family:Caveat,cursive;font-weight:600;font-size:30px;margin-bottom:-12px}
 .letter .sign{font-family:Caveat,cursive;font-size:28px;text-align:right;margin:0 0 22px;color:#7d2440}
 .nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d8d0c0;padding-top:14px}
@@ -107,60 +102,10 @@ dialog::backdrop{background:rgb(10 24 44/.84);backdrop-filter:blur(3px)}
 .x{padding:0;font-size:28px;line-height:1}
 .x:hover{background:#efe6d6}
 dialog :focus-visible{outline-color:var(--rose);outline-offset:2px}
-
-/* maker */
-.maker{position:relative;z-index:1;width:100%;max-width:800px;margin:0 auto;padding:56px 16px 130px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px}
-.hero h1{font-size:clamp(36px,7vw,56px);margin:10px 0 10px;text-shadow:0 0 30px rgb(251 227 164/.25)}
-.hero .eyebrow,.hero .hand{opacity:1;animation:none}
-.hero svg{width:clamp(110px,22vw,190px);filter:drop-shadow(0 18px 30px rgb(5 15 30/.5));animation:bob 4s ease-in-out infinite}
-.panel{background:var(--paper);color:var(--ink);border-radius:10px;padding:clamp(18px,4vw,30px);margin-top:22px;box-shadow:0 14px 40px rgb(5 15 30/.35)}
-.panel h2{font-family:Poppins,sans-serif;font-weight:600;font-size:20px;line-height:1.2}
-.panel .sub{margin:4px 0 0;color:#4f6175;font-size:15px}
-.maker label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
-.maker input,.maker textarea{width:100%;font:16px/1.5 Figtree,system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-.maker input:focus,.maker textarea:focus{outline:2px solid var(--rose);outline-offset:1px;border-color:transparent}
-.maker textarea{min-height:140px;resize:vertical}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.chip{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--ink);font-weight:600}
-.chip:hover{background:#efe6d6}
-.toast{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;font-size:15px;color:#4f6175}
-.link{min-height:44px;padding:0 6px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
-.lt{border:1.5px solid #e6dccb;border-radius:10px;padding:14px;margin-top:16px;background:#fffdf7}
-.lt-head{display:flex;align-items:center;gap:6px}
-.lt-head b{flex:1;font-family:Poppins,sans-serif;font-weight:600}
-.lt-head svg{width:34px;flex:none}
-.small{min-width:44px;min-height:44px;padding:0 10px;border-radius:22px;font-weight:600;font-size:14px}
-.small:hover:not(:disabled){background:#efe6d6}
-.icons{display:flex;flex-wrap:wrap;gap:6px}
-.icons button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f1e9da}
-.icons button svg{width:22px;height:22px;fill:var(--ink)}
-.icons button[aria-pressed=true]{background:var(--rose)}
-.icons button[aria-pressed=true] svg{fill:#fff}
-.add{width:100%;min-height:52px;margin-top:16px;border:2px dashed #cbbfa9;border-radius:10px;font-weight:600}
-.add:hover:not(:disabled){background:#f6efe2}
-.count{font-size:14px;color:#4f6175;margin:10px 0 0}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgb(15 35 64/.88);backdrop-filter:blur(8px);border-top:1px solid rgb(255 250 240/.15)}
-.btn{min-height:50px;padding:0 24px;border-radius:26px;font-family:Poppins,sans-serif;font-weight:600;font-size:16px}
-.btn.primary{background:var(--paper);color:var(--ink)}
-.btn.ghost{border:1.5px solid rgb(255 250 240/.55)}
-.btn.dark{background:var(--ink);color:#fff}
-.share{border:2px solid var(--rose)}
-.copyrow{display:flex;gap:10px;margin-top:12px}
-.copyrow input{flex:1}
-.share p{margin:12px 0 0}
-.mine{list-style:none;padding:0;margin:10px 0 0}
-.mine li{display:flex;align-items:center;gap:6px;border-top:1px solid #e6dccb;padding:6px 0}
-.mine li span{flex:1;font-weight:600}
-.err{color:#a3203d;font-weight:600}
-.msg{min-height:100vh;display:grid;place-items:center;text-align:center;padding:30px 20px;position:relative;z-index:1}
-.msg p{max-width:440px;font-size:18px}
-@media(max-width:520px){.hero{grid-template-columns:1fr}.hero svg{display:none}.btn{padding:0 18px}}
 </style>
 </head>
 <body>
-<div id="root"><div class="msg"><h1>Little letters</h1></div></div>
+<div id="root"><div class="intro"><h1>For Ian</h1></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -171,9 +116,19 @@ dialog :focus-visible{outline-color:var(--rose);outline-offset:2px}
 const { useState, useEffect, useRef, useMemo } = React;
 const html = htm.bind(React.createElement);
 
-/* Where this page lives on claude.ai. Saved letters get a link like this plus #card-name-abcd. */
-const ARTIFACT_URL = "https://claude.ai/artifact/5CrUovnThgjGMXRsNB822j";
-const MAX = 12;
+/* Edit the letters here: title on the envelope, message inside, icon on the seal. */
+const LETTERS = [
+  { title: "My favourite part", icon: "heart", text: "I hope you know how much I genuinely love having you in my life. You have become such a beautiful part of my everyday existence. From the random conversations to the little moments we share, I find so much happiness in simply doing life with you. You are one of my favourite parts of this year. 🫂" },
+  { title: "So proud of you", icon: "star", text: "If I haven’t told you enough, I am so proud of you. I love watching you grow, pursue your dreams and become the person you are working so hard to be. I see the effort you put into your life, and I hope you never doubt how much I admire you. I will always be one of your biggest cheerleaders. 🫂" },
+  { title: "Easy and safe", icon: "home", text: "Thank you for making love feel so easy and safe. Thank you for being someone I can laugh with, talk to about absolutely nothing, share my worries with and be completely myself around. I feel so lucky that out of all the people in this world, I get to experience this kind of closeness with you. 🫂" },
+  { title: "This year with you", icon: "sun", text: "One of my favourite things about this year is that I got to experience it with you. I got to make memories with you, tell you about my days, share my little wins and have someone to look forward to seeing. I hope we get many more years of doing life together. 🫂" },
+  { title: "All the versions of you", icon: "moon", text: "I hope you never feel like you have to pretend around me. You can tell me when you’re struggling, when you’re scared, when you don’t have the answers and when life feels overwhelming. I want to know all the versions of you, not just the ones that have everything together. 🫂" },
+  { title: "Through my eyes", icon: "eye", text: "I wish you could see yourself through my eyes sometimes. You would understand why I smile when I talk about you, why the little things you do stay with me and why I feel so lucky to call you mine. There is so much about you that I adore, including the things you probably don’t even notice about yourself. 🫂" },
+  { title: "All the little ways", icon: "chat", text: "Thank you for all the little ways you love me. The random calls, the thoughtful messages, the way you remember things I tell you, the affection and the moments you make me feel like I am the person you want to be around. I notice more than you know, and I appreciate all of it. 🫂" },
+  { title: "I want to see you win", icon: "cup", text: "I hope life becomes kinder to you. I hope the things you have been working towards finally happen, that your money is good, your mind is at peace and you get to enjoy the beautiful life you deserve. I want to see you win, and I want to be right there celebrating every bit of it with you. 🫂" },
+  { title: "Room to grow", icon: "leaf", text: "I hope you know that I am interested in your happiness outside of our relationship too. I want you to have your own beautiful experiences, achieve the things that matter to you, maintain the friendships you love and become everything you want to become. I want a love where we get to grow individually and still find our way back to each other. 🫂" },
+  { title: "Feeling wanted", icon: "hearts", text: "Thank you for making me feel wanted. There is something so lovely about knowing that somebody thinks about you, misses you, looks forward to seeing you and genuinely enjoys your company. I hope I make you feel that way too, because loving you has given me so many reasons to be affectionate. 🫂" }
+];
 
 /* 24 x 24 filled icons */
 const ICONS = {
@@ -188,91 +143,6 @@ const ICONS = {
   leaf: "M11 22v-8C5 14 2 11 2 5c6 0 9 2 10 6 1-5 4-8 10-8 0 7-3 10-9 10v9Z",
   hearts: "M8 16C3 12 1 9.500 1 6.500a3.600 3.600 0 0 1 7-1 3.600 3.600 0 0 1 7 1C15 9.500 13 12 8 16ZM17 22c-3-2.400-4.700-4-5.200-5.800C15 13.600 17 11 17 8.700a3 3 0 0 1 6 1.800C23 14 21 18.600 17 22Z"
 };
-const ICON_NAMES = { heart: "Heart", star: "Star", home: "Home", sun: "Sun", moon: "Moon", eye: "Eye", chat: "Speech bubble", cup: "Trophy", leaf: "Leaf", hearts: "Two hearts" };
-
-/* ---------- Starting sets: someone picks one, then rewrites anything they like ---------- */
-const L = (title, icon, text) => ({ title, icon, text });
-const PRESETS = {
-  partner: {
-    label: "For a partner",
-    eyebrow: "As this year closes", intro: "I wrote you ten little letters,\none for every reason this year was lovely.",
-    sign: "With all my love", closing: "Happy New Year",
-    letters: [
-      L("My favourite part", "heart", "I hope you know how much I genuinely love having you in my life. You have become such a beautiful part of my everyday existence. From the random conversations to the little moments we share, I find so much happiness in simply doing life with you. You are one of my favourite parts of this year. 🫂"),
-      L("So proud of you", "star", "If I haven’t told you enough, I am so proud of you. I love watching you grow, pursue your dreams and become the person you are working so hard to be. I see the effort you put into your life, and I hope you never doubt how much I admire you. I will always be one of your biggest cheerleaders. 🫂"),
-      L("Easy and safe", "home", "Thank you for making love feel so easy and safe. Thank you for being someone I can laugh with, talk to about absolutely nothing, share my worries with and be completely myself around. I feel so lucky that out of all the people in this world, I get to experience this kind of closeness with you. 🫂"),
-      L("This year with you", "sun", "One of my favourite things about this year is that I got to experience it with you. I got to make memories with you, tell you about my days, share my little wins and have someone to look forward to seeing. I hope we get many more years of doing life together. 🫂"),
-      L("All the versions of you", "moon", "I hope you never feel like you have to pretend around me. You can tell me when you’re struggling, when you’re scared, when you don’t have the answers and when life feels overwhelming. I want to know all the versions of you, not just the ones that have everything together. 🫂"),
-      L("Through my eyes", "eye", "I wish you could see yourself through my eyes sometimes. You would understand why I smile when I talk about you, why the little things you do stay with me and why I feel so lucky to call you mine. There is so much about you that I adore, including the things you probably don’t even notice about yourself. 🫂"),
-      L("All the little ways", "chat", "Thank you for all the little ways you love me. The random calls, the thoughtful messages, the way you remember things I tell you, the affection and the moments you make me feel like I am the person you want to be around. I notice more than you know, and I appreciate all of it. 🫂"),
-      L("I want to see you win", "cup", "I hope life becomes kinder to you. I hope the things you have been working towards finally happen, that your money is good, your mind is at peace and you get to enjoy the beautiful life you deserve. I want to see you win, and I want to be right there celebrating every bit of it with you. 🫂"),
-      L("Room to grow", "leaf", "I hope you know that I am interested in your happiness outside of our relationship too. I want you to have your own beautiful experiences, achieve the things that matter to you, maintain the friendships you love and become everything you want to become. I want a love where we get to grow individually and still find our way back to each other. 🫂"),
-      L("Feeling wanted", "hearts", "Thank you for making me feel wanted. There is something so lovely about knowing that somebody thinks about you, misses you, looks forward to seeing you and genuinely enjoys your company. I hope I make you feel that way too, because loving you has given me so many reasons to be affectionate. 🫂")
-    ]
-  },
-  thanks: {
-    label: "To say thank you",
-    eyebrow: "With gratitude", intro: "A few little letters\nto say thank you, properly.",
-    sign: "With thanks", closing: "Thank you, and happy holidays",
-    letters: [
-      L("Thank you", "heart", "I don’t think I’ve ever properly said it, so here it is: thank you. For your time, your patience and your kindness. You made a real difference this year, and I want you to know it didn’t go unnoticed."),
-      L("You believed in me", "star", "Thank you for believing in me, sometimes before I believed in myself. Your encouragement gave me the push I needed, and I still carry it with me."),
-      L("What I learned from you", "leaf", "I’ve learned so much from you, not just from what you said but from how you do things. The way you treat people and the care you put into your work have shaped how I want to show up too."),
-      L("When it mattered", "sun", "You showed up when it mattered. It may have felt small to you, but it meant a lot to me, and I still think about it."),
-      L("Your kindness", "hearts", "The world needs more people like you. Your kindness makes everyone around you feel seen, and I feel lucky to have been on the receiving end of it."),
-      L("For the year ahead", "cup", "I hope the new year gives back to you everything you give to others. Good health, rest, joy and plenty of wins. You deserve all of it.")
-    ]
-  },
-  family: {
-    label: "For family",
-    eyebrow: "This festive season", intro: "A few little letters,\nto say the things I don’t say often enough.",
-    sign: "With love", closing: "Merry Christmas and a happy New Year",
-    letters: [
-      L("Home, always", "home", "Thank you for being the place I can always come back to. No matter how busy the year got, knowing you were there made everything feel steadier. I don’t say it often enough, but you are one of the best things in my life."),
-      L("What you taught me", "leaf", "So much of who I am, I learned from watching you. The way you show up for people, the way you keep going when things are hard, the way you make room for others. I carry those lessons with me every single day."),
-      L("The little things", "chat", "Thank you for the calls just to check in, the meals, the advice I didn’t ask for but needed, and the way you always remember what matters to me. The little things you do add up to a lot of love."),
-      L("Proud to be yours", "star", "I hope you know how proud I am to be part of this family with you. I see how hard you work and how much you give, and I want you to know that none of it goes unnoticed."),
-      L("Our best memories", "sun", "When I think back on this year, so many of my favourite moments have you in them. The laughter, the long talks, the silly stories we keep retelling. Here’s to making many more."),
-      L("Rest a little", "moon", "You spend so much time looking after everyone else. This season, I hope you let yourself rest. You deserve to be looked after too, and I hope I can do a little of that for you."),
-      L("For the year ahead", "cup", "I hope the new year is gentle with you. I hope it brings good health, peace of mind, open doors and plenty of reasons to smile. Whatever comes, I’ll be cheering for you."),
-      L("Love you, always", "hearts", "In case you ever need reminding: I love you, I am grateful for you, and I am so glad we get to do life together. Thank you for everything.")
-    ]
-  },
-  friend: {
-    label: "For a friend",
-    eyebrow: "Before the year ends", intro: "Some little letters\nfor one of my favourite people.",
-    sign: "Your friend, always", closing: "Merry Christmas",
-    letters: [
-      L("Glad I found you", "star", "Out of all the people I could have met, I’m so glad it was you. You make ordinary days funnier and hard days lighter. This year was better because you were in it."),
-      L("My safe place", "home", "Thank you for being someone I can tell anything to. You never make me feel silly for my worries, and you always know when to listen and when to make me laugh."),
-      L("Every inside joke", "chat", "I love that we can say one word and both burst out laughing. Thank you for every voice note, every late night chat and every meme that arrived exactly when I needed it."),
-      L("Watching you shine", "sun", "I loved watching you grow this year. You did brave things, you kept going, and you became even more yourself. I hope you’re as proud of you as I am."),
-      L("Next year, together", "cup", "Here’s to more plans that actually happen, more adventures, more good food and more memories. Whatever next year looks like, I want you right there in it."),
-      L("Thank you, friend", "heart", "Thank you for choosing me as your friend, again and again. I don’t take it for granted, not for a second.")
-    ]
-  }
-};
-const fromPreset = (key, keep = {}) => {
-  const p = PRESETS[key];
-  return { to: keep.to || "", from: keep.from || "", eyebrow: p.eyebrow, intro: p.intro, sign: p.sign, closing: p.closing, letters: p.letters.map(l => ({ ...l })) };
-};
-
-/* Every card that comes in from storage or a link goes through here, so odd data can't break the page. */
-const str = (v, n) => typeof v === "string" ? v.slice(0, n) : "";
-const clean = c => {
-  const letters = (Array.isArray(c && c.letters) ? c.letters : []).slice(0, MAX).map(l => ({
-    title: str(l && l.title, 60), icon: l && ICONS[l.icon] ? l.icon : "heart", text: str(l && l.text, 2000)
-  }));
-  return {
-    to: str(c && c.to, 40), from: str(c && c.from, 40), eyebrow: str(c && c.eyebrow, 60),
-    intro: str(c && c.intro, 240), sign: str(c && c.sign, 60), closing: str(c && c.closing, 120),
-    letters: letters.length ? letters : [L("", "heart", "")]
-  };
-};
-
-const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const nameOf = c => c.to.trim() || "you";
 
 /* envelope front, shaded flap, seal */
 const COLOURS = [
@@ -280,41 +150,6 @@ const COLOURS = [
   ["#f58b7c", "#e26d61", "#7d2440"], ["#fff3e0", "#ecd8ba", "#c93853"]
 ];
 const colour = i => COLOURS[(i + (i > 4 ? 2 : 0)) % 5];
-
-/* ---------- Saving ----------
-   On claude.ai each card is saved in the page's shared database, under cards/<id>.
-   Opened anywhere else, the letters are packed into the link itself instead. */
-let dbPromise = null;
-const getDb = () => dbPromise || (dbPromise = (window.claude && window.claude.use)
-  ? Promise.resolve(window.claude.use("db")).catch(() => null)
-  : Promise.resolve(null));
-const within = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
-
-const pack = o => {
-  let s = ""; new TextEncoder().encode(JSON.stringify(o)).forEach(b => s += String.fromCharCode(b));
-  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-};
-const unpack = t => {
-  const s = atob(t.replace(/-/g, "+").replace(/_/g, "/"));
-  return JSON.parse(new TextDecoder().decode(Uint8Array.from(s, ch => ch.charCodeAt(0))));
-};
-const makeId = to => {
-  const base = to.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 20) || "you";
-  return "card-for-" + base + "-" + Math.random().toString(36).slice(2, 6);
-};
-
-const store = {
-  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
-};
-const DRAFT = "letters-draft", MINE = "letters-mine";
-
-const readRoute = () => {
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (/^card-[a-z0-9-]+$/.test(h)) return { kind: "card", id: h };
-  if (h.startsWith("d=")) return { kind: "data", data: h.slice(2) };
-  return { kind: "make" };
-};
 
 /* ---------- Music ----------
    Put a song in this folder named music.mp3 and it plays instead.
@@ -421,29 +256,26 @@ function Seal({ icon, fill }) {
   </g>`;
 }
 
-function BigEnvelope({ className }) {
-  return html`<svg className=${className} viewBox="0 0 200 140" aria-hidden="true">
-    <rect x="4" y="8" width="192" height="126" rx="8" fill="#eba5ae"/>
-    <path d="M4 14 94 80q6 4 12 0L196 14V128q0 6-6 6H10q-6 0-6-6Z" fill="#f7c6cb"/>
-    <path d="M8 132 82 72M192 132 118 72" stroke="#eba5ae" strokeWidth="2"/>
-    <path d="M4 8H196L106 84q-6 5-12 0Z" fill="#eba5ae"/>
-    <${Seal} icon="heart" fill="#c93853"/>
-  </svg>`;
-}
-
-/* ================= What the loved one sees ================= */
-
-function Intro({ card, onBegin }) {
+function Intro({ onBegin }) {
   const [leaving, setLeaving] = useState(false);
-  const n = card.letters.length;
-  const begin = () => { if (leaving) return; setLeaving(true); onBegin(); };
+  const begin = () => {
+    if (leaving) return;
+    setLeaving(true);
+    onBegin(true);
+  };
   return html`<section className=${"intro" + (leaving ? " leaving" : "")}>
     <div className="inner">
-      ${card.eyebrow && html`<div className="eyebrow">${card.eyebrow}</div>`}
-      <h1>For ${nameOf(card)}</h1>
-      ${card.intro && html`<p className="hand">${card.intro}</p>`}
-      <${BigEnvelope} className="bigenv"/>
-      <button className="cta" onClick=${begin}>Open your letter${n > 1 ? "s" : ""} <span aria-hidden="true">♪</span></button>
+      <div className="eyebrow">As this year closes</div>
+      <h1>For Ian</h1>
+      <p className="hand">I wrote you ten little letters,<br/>one for every reason this year was lovely.</p>
+      <svg className="bigenv" viewBox="0 0 200 140" aria-hidden="true">
+        <rect x="4" y="8" width="192" height="126" rx="8" fill="#eba5ae"/>
+        <path d="M4 14 94 80q6 4 12 0L196 14V128q0 6-6 6H10q-6 0-6-6Z" fill="#f7c6cb"/>
+        <path d="M8 132 82 72M192 132 118 72" stroke="#eba5ae" strokeWidth="2"/>
+        <path d="M4 8H196L106 84q-6 5-12 0Z" fill="#eba5ae"/>
+        <${Seal} icon="heart" fill="#c93853"/>
+      </svg>
+      <button className="cta" onClick=${begin}>Open your letters <span aria-hidden="true">♪</span></button>
       <div className="hint">Best with your sound on</div>
     </div>
   </section>`;
@@ -451,10 +283,9 @@ function Intro({ card, onBegin }) {
 
 function Envelope({ letter, i, open, onOpen }) {
   const [front, flap, seal] = colour(i);
-  const title = letter.title || "A little letter";
   const style = { "--r": [-3, 2, -1, 3, -2][i % 5] + "deg", "--d": 200 + i * 90 + "ms" };
   return html`<button className=${"card" + (open ? " open" : "")} style=${style} onClick=${onOpen}
-      aria-label=${title + (open ? ", opened" : ", sealed")}>
+      aria-label=${letter.title + (open ? ", opened" : ", sealed")}>
     <svg viewBox="0 0 200 140" aria-hidden="true">
       <rect x="8" y="14" width="192" height="130" rx="6" fill="#0f2340" opacity=".6"/>
       <rect x="4" y="8" width="192" height="126" rx="6" fill=${flap}/>
@@ -466,16 +297,16 @@ function Envelope({ letter, i, open, onOpen }) {
       <path className="down" d="M4 8H196L106 84q-6 5-12 0Z" fill=${flap}/>
       <g className="seal"><${Seal} icon=${letter.icon} fill=${seal}/></g>
     </svg>
-    <span>${title}</span>
+    <span>${letter.title}</span>
   </button>`;
 }
 
-function Letter({ card, i, go, close }) {
+function Letter({ i, go, close }) {
   const ref = useRef(null);
-  const letters = card.letters, letter = letters[i];
+  const letter = LETTERS[i];
   useEffect(() => { ref.current.showModal(); }, []);
   const keys = e => {
-    if (e.key === "ArrowRight" && i < letters.length - 1) go(i + 1);
+    if (e.key === "ArrowRight" && i < LETTERS.length - 1) go(i + 1);
     if (e.key === "ArrowLeft" && i > 0) go(i - 1);
   };
   return html`<dialog ref=${ref} aria-labelledby="letter-title" onClose=${close} onKeyDown=${keys}
@@ -483,16 +314,16 @@ function Letter({ card, i, go, close }) {
     <article className="letter" key=${i}>
       <div className="top">
         <svg viewBox="74 54 52 50" aria-hidden="true"><${Seal} icon=${letter.icon} fill=${colour(i)[2]}/></svg>
-        <h2 id="letter-title">${letter.title || "A little letter"}</h2>
+        <h2 id="letter-title">${letter.title}</h2>
         <button className="x" aria-label="Close letter" onClick=${() => ref.current.close()}>×</button>
       </div>
-      <p className="hi">Dear ${nameOf(card)},</p>
+      <p className="hi">Dear Ian,</p>
       <p>${letter.text}</p>
-      <p className="sign">${card.sign}${card.from.trim() && html`<${React.Fragment}>${card.sign ? "," : ""}<br/>${card.from}<//>`}</p>
+      <p className="sign">With all my love,<br/>Mandy</p>
       <div className="nav">
         <button style=${{ visibility: i ? "visible" : "hidden" }} onClick=${() => go(i - 1)}>Previous</button>
-        <span>${i + 1} of ${letters.length}</span>
-        ${i < letters.length - 1
+        <span>${i + 1} of ${LETTERS.length}</span>
+        ${i < LETTERS.length - 1
           ? html`<button onClick=${() => go(i + 1)}>Next</button>`
           : html`<button onClick=${() => ref.current.close()}>Done</button>`}
       </div>
@@ -500,12 +331,14 @@ function Letter({ card, i, go, close }) {
   </dialog>`;
 }
 
-function Cards({ card, openedKey, chime, extra }) {
-  const n = card.letters.length;
-  const [opened, setOpened] = useState(() => openedKey ? store.get(openedKey, []).filter(i => i < n) : []);
+const KEY = "ten-letters-opened";
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+
+function Cards({ chime }) {
+  const [opened, setOpened] = useState(load);
   const [current, setCurrent] = useState(null);
   const timer = useRef(0);
-  useEffect(() => { if (openedKey) store.set(openedKey, opened); }, [opened]);
+  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch {} }, [opened]);
 
   const mark = i => setOpened(o => o.includes(i) ? o : [...o, i]);
   const go = i => { mark(i); setCurrent(i); };
@@ -516,21 +349,18 @@ function Cards({ card, openedKey, chime, extra }) {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCurrent(i), wait);
   };
-  const all = opened.length === n;
-  const closing = card.closing.trim().replace(/[.!,\s]+$/, "");
-  const doneText = "That’s " + (n > 1 ? "all " + WORDS[n] : "your letter") + "." +
-    (closing ? " " + closing + (card.to.trim() ? ", " + card.to.trim() : "") + "." : "") + " ♥";
+  const all = opened.length === LETTERS.length;
 
   return html`<div className="layer cards">
     <header>
-      ${card.eyebrow && html`<div className="eyebrow">${card.eyebrow}</div>`}
-      <h1 className="title">${cap(WORDS[n])} letter${n > 1 ? "s" : ""} for ${nameOf(card)}</h1>
+      <div className="eyebrow" style=${{ opacity: 1 }}>To end the year</div>
+      <h1 className="title">Ten letters for Ian</h1>
       <p className="hand">Tap an envelope to open it.</p>
     </header>
-    <main>${card.letters.map((l, i) => html`<${Envelope} key=${i} letter=${l} i=${i} open=${opened.includes(i)} onOpen=${() => open(i)}/>`)}</main>
+    <main>${LETTERS.map((l, i) => html`<${Envelope} key=${i} letter=${l} i=${i} open=${opened.includes(i)} onOpen=${() => open(i)}/>`)}</main>
     <footer>
-      <div className="status" aria-live="polite">${opened.length > 0 && html`<${React.Fragment}>
-        <p className=${all ? "done" : ""}>${all ? doneText : opened.length + " of " + n + " opened"}</p>
+      <div aria-live="polite">${opened.length > 0 && html`<${React.Fragment}>
+        <p className=${all ? "done" : ""}>${all ? "That’s all ten. Happy New Year, Ian. ♥" : opened.length + " of 10 opened"}</p>
         <button onClick=${() => setOpened([])}>Seal them again</button><//>`}</div>
       <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <circle cx="770" cy="62" r="46" fill="#fbe3a4" opacity=".18"/>
@@ -543,17 +373,14 @@ function Cards({ card, openedKey, chime, extra }) {
         <g fill="#1d3f67"><path d="M480 192 502 112 524 192ZM446 200 463 140 480 200ZM668 188 688 122 708 188Z"/></g>
         <path d="M0 220Q340 150 640 188T1200 190V240H0Z" fill="#fffaf0"/>
       </svg>
-      ${extra}
     </footer>
-    ${current !== null && html`<${Letter} card=${card} i=${current} go=${go} close=${() => setCurrent(null)}/>`}
+    ${current !== null && html`<${Letter} i=${current} go=${go} close=${() => setCurrent(null)}/>`}
   </div>`;
 }
 
-/* The whole experience: intro, then envelopes, with music. */
-function Experience({ card, openedKey, onBack, backLabel, extra }) {
+function App() {
   const [stage, setStage] = useState("intro");
   const [playing, setPlaying] = useState(false);
-  useEffect(() => () => Music.stop(), []);
 
   const play = async want => {
     if (want) { try { await Music.start(); setPlaying(true); } catch { setPlaying(false); } }
@@ -564,274 +391,17 @@ function Experience({ card, openedKey, onBack, backLabel, extra }) {
     const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
     setTimeout(() => { setStage("cards"); window.scrollTo(0, 0); }, reduce ? 0 : 800);
   };
+
   return html`<${React.Fragment}>
-    ${onBack && html`<button className="back" onClick=${onBack}>← ${backLabel}</button>`}
+    <${Sky}/>
     ${stage === "cards" && html`<${MusicButton} on=${playing} toggle=${() => play(!playing)}/>`}
     ${stage === "intro"
-      ? html`<div className="layer"><${Intro} card=${card} onBegin=${begin}/></div>`
-      : html`<${Cards} card=${card} openedKey=${openedKey} chime=${() => Music.chime()} extra=${extra}/>`}
+      ? html`<div className="layer"><${Intro} onBegin=${begin}/></div>`
+      : html`<${Cards} chime=${() => Music.chime()}/>`}
   <//>`;
 }
 
-/* Opens a shared card from its link. */
-function Viewer({ route, onMake, onEdit }) {
-  const [state, setState] = useState({ status: "loading" });
-  useEffect(() => {
-    let live = true;
-    const show = s => { if (live) { live = false; clearTimeout(t); setState(s); } };
-    const t = setTimeout(() => show({ status: "error", msg: "These letters are taking a while to arrive. Check your connection, then refresh the page." }), 10000);
-    (async () => {
-      try {
-        if (route.kind === "data") return show({ status: "ok", card: clean(unpack(route.data)) });
-        const db = await getDb();
-        if (!db) return show({ status: "error", msg: "These letters can only be opened on claude.ai while signed in. Ask the person who sent them to check the link." });
-        const snap = await db.doc("cards/" + route.id).get();
-        show(snap.exists ? { status: "ok", card: clean(snap.data().card) }
-          : { status: "error", msg: "We couldn’t find these letters. Ask the person who sent them for the link again." });
-      } catch {
-        show({ status: "error", msg: "These letters couldn’t be opened. The link may be incomplete, or the page may not be shared with you yet." });
-      }
-    })();
-    return () => { live = false; clearTimeout(t); };
-  }, [route.id, route.data]);
-
-  if (state.status !== "ok") return html`<div className="msg"><div>
-    <h1 style=${{ fontSize: "clamp(34px,7vw,52px)" }}>${state.status === "loading" ? "Your letters are on their way…" : "Hmm, no letters here"}</h1>
-    ${state.msg && html`<p>${state.msg}</p>`}
-    ${state.status === "error" && html`<button className="btn ghost" onClick=${onMake}>Write some letters instead</button>`}
-  </div></div>`;
-
-  const mine = route.kind === "card" && store.get(MINE, []).some(m => m.id === route.id);
-  const extra = html`<div className="makeown">
-    ${mine
-      ? html`<button className="link" onClick=${() => onEdit(route.id, state.card)}>Edit these letters</button>`
-      : html`<button className="link" onClick=${onMake}>Write letters for someone who matters to you</button>`}
-  </div>`;
-  return html`<${Experience} card=${state.card} openedKey=${"opened-" + (route.id || "link")} extra=${extra}/>`;
-}
-
-/* ================= The maker ================= */
-
-function IconPicker({ value, onPick, label }) {
-  return html`<div className="icons" role="group" aria-label=${label}>
-    ${Object.keys(ICONS).map(k => html`<button key=${k} type="button" aria-pressed=${value === k} aria-label=${ICON_NAMES[k]} title=${ICON_NAMES[k]} onClick=${() => onPick(k)}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d=${ICONS[k]} fillRule="evenodd"/></svg>
-    </button>`)}
-  </div>`;
-}
-
-function LetterEditor({ l, i, n, set, move, remove }) {
-  return html`<div className="lt">
-    <div className="lt-head">
-      <svg viewBox="74 54 52 50" aria-hidden="true"><${Seal} icon=${l.icon} fill=${colour(i)[2]}/></svg>
-      <b>Letter ${i + 1}</b>
-      <button className="small" type="button" disabled=${i === 0} onClick=${() => move(i, -1)} aria-label=${"Move letter " + (i + 1) + " up"}>↑</button>
-      <button className="small" type="button" disabled=${i === n - 1} onClick=${() => move(i, 1)} aria-label=${"Move letter " + (i + 1) + " down"}>↓</button>
-      <button className="small" type="button" disabled=${n === 1} onClick=${() => remove(i)}>Remove</button>
-    </div>
-    <label htmlFor=${"t" + i}>Words on the envelope</label>
-    <input id=${"t" + i} value=${l.title} maxLength="60" placeholder="So proud of you" onChange=${e => set(i, { title: e.target.value })}/>
-    <label id=${"il" + i}>Seal</label>
-    <${IconPicker} value=${l.icon} label=${"Seal for letter " + (i + 1)} onPick=${k => set(i, { icon: k })}/>
-    <label htmlFor=${"x" + i}>The letter</label>
-    <textarea id=${"x" + i} value=${l.text} maxLength="2000" placeholder="Write what you want them to read when they open this one." onChange=${e => set(i, { text: e.target.value })}/>
-  </div>`;
-}
-
-function Maker({ draft, setDraft, editingId, setEditingId, onPreview }) {
-  const [undo, setUndo] = useState(null);
-  const [share, setShare] = useState({ status: "idle" });
-  const [mine, setMine] = useState(() => store.get(MINE, []));
-  const linkRef = useRef(null);
-
-  const field = k => e => setDraft(d => ({ ...d, [k]: e.target.value }));
-  const setLetter = (i, patch) => setDraft(d => ({ ...d, letters: d.letters.map((l, k) => k === i ? { ...l, ...patch } : l) }));
-  const move = (i, dir) => setDraft(d => { const a = [...d.letters]; [a[i], a[i + dir]] = [a[i + dir], a[i]]; return { ...d, letters: a }; });
-  const remove = i => { setUndo({ draft, editingId, msg: "Letter " + (i + 1) + " removed." }); setDraft(d => ({ ...d, letters: d.letters.filter((_, k) => k !== i) })); };
-  const add = () => setDraft(d => ({ ...d, letters: [...d.letters, L("", Object.keys(ICONS)[d.letters.length % 10], "")] }));
-  const usePreset = key => { setUndo({ draft, editingId, msg: "Started from “" + PRESETS[key].label.toLowerCase() + "”." }); setDraft(d => fromPreset(key, d)); };
-  const startNew = () => { setUndo({ draft, editingId, msg: "Started a fresh set." }); setDraft(fromPreset("family")); setEditingId(null); setShare({ status: "idle" }); };
-  const doUndo = () => { setDraft(undo.draft); setEditingId(undo.editingId); setUndo(null); };
-
-  const current = JSON.stringify(clean(draft));
-  const changed = share.status === "ok" && share.saved !== current;
-
-  const save = async () => {
-    setShare({ status: "saving" });
-    const card = clean(draft);
-    const db = await within(getDb(), 8000);
-    if (!db) {
-      const url = location.href.split("#")[0] + "#d=" + pack(card);
-      return setShare({ status: "ok", url, live: false, saved: JSON.stringify(card) });
-    }
-    const id = editingId || makeId(card.to);
-    try {
-      await db.doc("cards/" + id).set({ card, updated: Date.now() });
-      const list = [{ id, to: card.to, card }, ...store.get(MINE, []).filter(m => m.id !== id)].slice(0, 30);
-      store.set(MINE, list); setMine(list);
-      setEditingId(id);
-      setShare({ status: "ok", url: ARTIFACT_URL + "#" + id, live: true, saved: JSON.stringify(card), id });
-    } catch {
-      setShare({ status: "error", msg: "Couldn’t save just now. Only people who can edit this page can save letters. Try again in a moment." });
-    }
-  };
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(share.url); setShare(s => ({ ...s, copied: true })); }
-    catch { linkRef.current && linkRef.current.select(); setShare(s => ({ ...s, copied: "select" })); }
-  };
-  const editSaved = async m => {
-    let card = m.card;
-    const db = await within(getDb(), 5000);
-    if (db) { try { const s = await db.doc("cards/" + m.id).get(); if (s.exists) card = s.data().card; } catch {} }
-    setUndo({ draft, editingId, msg: "Opened your letters for " + (m.to || "you") + "." });
-    setDraft(clean(card)); setEditingId(m.id); setShare({ status: "idle" }); scrollTo(0, 0);
-  };
-
-  const [paste, setPaste] = useState({ text: "", msg: "" });
-  const openPasted = async () => {
-    const m = paste.text.match(/card-[a-z0-9-]+/);
-    if (!m) return setPaste(p => ({ ...p, msg: "That doesn’t look like a letters link. It should end with #card-…" }));
-    setPaste(p => ({ ...p, msg: "Opening…" }));
-    const db = await within(getDb(), 8000);
-    if (!db) return setPaste(p => ({ ...p, msg: "Saved letters can only be opened on claude.ai while signed in." }));
-    try {
-      const s = await db.doc("cards/" + m[0]).get();
-      if (!s.exists) return setPaste(p => ({ ...p, msg: "We couldn’t find letters at that link." }));
-      const card = clean(s.data().card);
-      const list = [{ id: m[0], to: card.to, card }, ...store.get(MINE, []).filter(x => x.id !== m[0])].slice(0, 30);
-      store.set(MINE, list); setMine(list);
-      setUndo({ draft, editingId, msg: "Opened your letters for " + (card.to || "you") + "." });
-      setDraft(card); setEditingId(m[0]); setShare({ status: "idle" }); setPaste({ text: "", msg: "" }); scrollTo(0, 0);
-    } catch { setPaste(p => ({ ...p, msg: "Couldn’t open those letters just now. Try again in a moment." })); }
-  };
-
-  const n = draft.letters.length;
-  return html`<div className="maker">
-    <div className="hero">
-      <div>
-        <div className="eyebrow">This festive season</div>
-        <h1>Little letters for someone who matters</h1>
-        <p className="hand">For someone you love, admire or want to thank.<br/>Seal a few letters and send one link they can open.</p>
-      </div>
-      <${BigEnvelope}/>
-    </div>
-
-    <section className="panel">
-      <h2>${editingId ? "Editing your letters for " + (draft.to || "someone") : "Who are they for?"}</h2>
-      ${editingId && html`<p className="sub">Saving updates the same link, so they’ll see your changes next time they open it. <button className="link" onClick=${startNew}>Start a new set instead</button></p>`}
-      <div className="grid2">
-        <div><label htmlFor="to">Their name</label>
-          <input id="to" value=${draft.to} maxLength="40" placeholder="Their name" autoComplete="off" onChange=${field("to")}/></div>
-        <div><label htmlFor="from">Your name (optional)</label>
-          <input id="from" value=${draft.from} maxLength="40" placeholder="Signed at the bottom of each letter" autoComplete="off" onChange=${field("from")}/></div>
-      </div>
-      <label>Start from a set (you can rewrite every word)</label>
-      <div className="chips">${Object.keys(PRESETS).map(k => html`<button key=${k} className="chip" type="button" onClick=${() => usePreset(k)}>${PRESETS[k].label}</button>`)}</div>
-      ${undo && html`<div className="toast" aria-live="polite"><span>${undo.msg}</span><button className="link" onClick=${doUndo}>Undo</button></div>`}
-    </section>
-
-    <section className="panel">
-      <h2>The first page</h2>
-      <p className="sub">What they see before they open anything.</p>
-      <div className="grid2">
-        <div><label htmlFor="eyebrow">Small line at the top</label>
-          <input id="eyebrow" value=${draft.eyebrow} maxLength="60" placeholder="This festive season" onChange=${field("eyebrow")}/></div>
-        <div><label htmlFor="sign">How each letter ends</label>
-          <input id="sign" value=${draft.sign} maxLength="60" placeholder="With love" onChange=${field("sign")}/></div>
-      </div>
-      <label htmlFor="intro">A note under their name</label>
-      <textarea id="intro" style=${{ minHeight: "84px" }} value=${draft.intro} maxLength="240" placeholder="A few little letters, to say the things I don’t say often enough." onChange=${field("intro")}/>
-      <label htmlFor="closing">Message when every letter is open</label>
-      <input id="closing" value=${draft.closing} maxLength="120" placeholder="Merry Christmas and a happy New Year" onChange=${field("closing")}/>
-    </section>
-
-    <section className="panel">
-      <h2>The letters</h2>
-      <p className="count">${n} of ${MAX} letters</p>
-      ${draft.letters.map((l, i) => html`<${LetterEditor} key=${i} l=${l} i=${i} n=${n} set=${setLetter} move=${move} remove=${remove}/>`)}
-      <button className="add" type="button" disabled=${n >= MAX} onClick=${add}>${n >= MAX ? "That’s the most letters one set can hold" : "+ Add another letter"}</button>
-    </section>
-
-    ${share.status !== "idle" && html`<section className="panel share" aria-live="polite">
-      ${share.status === "saving" && html`<h2>Sealing your letters…</h2>`}
-      ${share.status === "error" && html`<h2>Not saved yet</h2><p className="err">${share.msg}</p>`}
-      ${share.status === "ok" && html`<${React.Fragment}>
-        <h2>${changed ? "You’ve made changes since saving" : "Your letters are ready to send"}</h2>
-        ${changed && html`<p className="err">Save again so ${draft.to || "they"} ${draft.to ? "sees" : "see"} the latest version.</p>`}
-        <div className="copyrow">
-          <input ref=${linkRef} readOnly value=${share.url} aria-label="Link to your letters" onFocus=${e => e.target.select()}/>
-          <button className="btn dark" onClick=${copy}>${share.copied === true ? "Copied" : "Copy link"}</button>
-        </div>
-        ${share.copied === "select" && html`<p>Your browser blocked copying. The link is selected, so press Ctrl+C (or ⌘C) to copy it.</p>`}
-        ${share.live
-          ? html`<p>You can keep editing after you send it. Every time you save, the same link shows the newest letters. <button className="link" onClick=${() => { location.hash = share.id; }}>Open it as they’ll see it</button></p>`
-          : html`<p>The letters are packed into this link. If you change anything, save again and send the new link.</p>`}
-      <//>`}
-    </section>`}
-
-    ${mine.length > 0 && html`<section className="panel">
-      <h2>Letters you’ve sent</h2>
-      <ul className="mine">${mine.map(m => html`<li key=${m.id}>
-        <span>For ${m.to || "someone"}</span>
-        <button className="small" onClick=${() => { location.hash = m.id; }}>View</button>
-        <button className="small" onClick=${() => editSaved(m)}>Edit</button>
-      </li>`)}</ul>
-    </section>`}
-
-    <section className="panel">
-      <h2>Change letters you already sent</h2>
-      <p className="sub">Paste the link you sent. You can edit it here and save, and they’ll see the new version on the same link.</p>
-      <form className="copyrow" onSubmit=${e => { e.preventDefault(); openPasted(); }}>
-        <input id="paste" value=${paste.text} placeholder="https://claude.ai/artifact/…#card-…" aria-label="Link to letters you sent" autoComplete="off"
-          onChange=${e => setPaste({ text: e.target.value, msg: "" })}/>
-        <button className="btn dark" type="submit">Open</button>
-      </form>
-      ${paste.msg && html`<p className="sub" aria-live="polite">${paste.msg}</p>`}
-    </section>
-
-    <div className="bar">
-      <button className="btn ghost" onClick=${onPreview}>Preview</button>
-      <button className="btn primary" disabled=${share.status === "saving"} onClick=${save}>${editingId ? "Save changes" : "Save and get link"}</button>
-    </div>
-  </div>`;
-}
-
-/* ================= App ================= */
-const hot = window.claude && window.claude.hot;
-let latest = {};
-if (hot && hot.snapshot) hot.snapshot(() => latest);
-
-function App({ boot }) {
-  const saved = boot.draft ? boot : store.get(DRAFT, null);
-  const [route, setRoute] = useState(readRoute);
-  const [draft, setDraft] = useState(() => saved && saved.draft ? clean(saved.draft) : fromPreset("family"));
-  const [editingId, setEditingId] = useState(saved ? saved.editingId || null : null);
-  const [preview, setPreview] = useState(!!(boot && boot.preview));
-
-  useEffect(() => {
-    const on = () => { setRoute(readRoute()); setPreview(false); scrollTo(0, 0); };
-    addEventListener("hashchange", on);
-    return () => removeEventListener("hashchange", on);
-  }, []);
-  useEffect(() => { latest = { draft, editingId, preview }; store.set(DRAFT, { draft, editingId }); }, [draft, editingId, preview]);
-
-  const toMaker = () => { location.hash = ""; };
-  const editCard = (id, card) => {
-    setDraft(clean(card)); setEditingId(id);
-    location.hash = "";
-  };
-
-  let view;
-  if (route.kind !== "make") view = html`<${Viewer} key=${route.id || route.data} route=${route} onMake=${toMaker} onEdit=${editCard}/>`;
-  else if (preview) view = html`<${Experience} key="preview" card=${clean(draft)} onBack=${() => { setPreview(false); scrollTo(0, 0); }} backLabel="Back to editing"/>`;
-  else view = html`<${Maker} draft=${draft} setDraft=${setDraft} editingId=${editingId} setEditingId=${setEditingId}
-    onPreview=${() => { setPreview(true); scrollTo(0, 0); }}/>`;
-
-  return html`<${React.Fragment}><${Sky}/>${view}<//>`;
-}
-
-const start = data => ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} boot=${data || {}}/>`);
-if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
 }
 </script>
 </body>
