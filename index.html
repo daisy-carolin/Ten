@@ -687,6 +687,24 @@ function Maker({ draft, setDraft, editingId, setEditingId, onPreview }) {
     setDraft(clean(card)); setEditingId(m.id); setShare({ status: "idle" }); scrollTo(0, 0);
   };
 
+  const [paste, setPaste] = useState({ text: "", msg: "" });
+  const openPasted = async () => {
+    const m = paste.text.match(/card-[a-z0-9-]+/);
+    if (!m) return setPaste(p => ({ ...p, msg: "That doesn’t look like a letters link. It should end with #card-…" }));
+    setPaste(p => ({ ...p, msg: "Opening…" }));
+    const db = await within(getDb(), 8000);
+    if (!db) return setPaste(p => ({ ...p, msg: "Saved letters can only be opened on claude.ai while signed in." }));
+    try {
+      const s = await db.doc("cards/" + m[0]).get();
+      if (!s.exists) return setPaste(p => ({ ...p, msg: "We couldn’t find letters at that link." }));
+      const card = clean(s.data().card);
+      const list = [{ id: m[0], to: card.to, card }, ...store.get(MINE, []).filter(x => x.id !== m[0])].slice(0, 30);
+      store.set(MINE, list); setMine(list);
+      setUndo({ draft, editingId, msg: "Opened your letters for " + (card.to || "you") + "." });
+      setDraft(card); setEditingId(m[0]); setShare({ status: "idle" }); setPaste({ text: "", msg: "" }); scrollTo(0, 0);
+    } catch { setPaste(p => ({ ...p, msg: "Couldn’t open those letters just now. Try again in a moment." })); }
+  };
+
   const n = draft.letters.length;
   return html`<div className="maker">
     <div className="hero">
@@ -759,6 +777,17 @@ function Maker({ draft, setDraft, editingId, setEditingId, onPreview }) {
         <button className="small" onClick=${() => editSaved(m)}>Edit</button>
       </li>`)}</ul>
     </section>`}
+
+    <section className="panel">
+      <h2>Change letters you already sent</h2>
+      <p className="sub">Paste the link you sent. You can edit it here and save, and they’ll see the new version on the same link.</p>
+      <form className="copyrow" onSubmit=${e => { e.preventDefault(); openPasted(); }}>
+        <input id="paste" value=${paste.text} placeholder="https://claude.ai/artifact/…#card-…" aria-label="Link to letters you sent" autoComplete="off"
+          onChange=${e => setPaste({ text: e.target.value, msg: "" })}/>
+        <button className="btn dark" type="submit">Open</button>
+      </form>
+      ${paste.msg && html`<p className="sub" aria-live="polite">${paste.msg}</p>`}
+    </section>
 
     <div className="bar">
       <button className="btn ghost" onClick=${onPreview}>Preview</button>
